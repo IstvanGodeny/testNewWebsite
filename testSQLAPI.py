@@ -45,7 +45,7 @@ class SendMessageForm(FlaskForm):
     name = StringField(label="Your name: ", validators=[DataRequired()])
     email = StringField(label="Your email: ", validators=[DataRequired(), Email()])
     message = TextAreaField(label="Your message:", validators=[DataRequired()])
-    submit = SubmitField(label="Send message")
+    submit = SubmitField(label="Send")
 
 # Add project
 class ProjectForm(FlaskForm):
