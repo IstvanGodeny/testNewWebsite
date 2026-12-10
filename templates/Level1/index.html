@@ -22,7 +22,7 @@
         </li>
 
         <li class="nav-item me-5">
-            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#favorite_projects">Projects</a>
         </li>
 
         <li class="nav-item me-5">
@@ -30,7 +30,7 @@
         </li>
 
         <li class="nav-item me-5">
-            <a class="nav-link" href="#favorite_projects">Projects</a>
+            <a class="nav-link" href="#about">About</a>
         </li>
 
         <li class="nav-item me-5">
@@ -54,31 +54,63 @@
             <div class="scroll-down" style="float: right"></div>
 
         </div>
-        
 
-        <!-- About Istvan Section -->
-        <div id="about" class="ms-6">
-            <h1 style="margin-top: 10rem; margin-bottom: 5rem; padding-top: 4rem;">_> About Istvan Godeny</h1>
-
-            <h4 style="line-height: 1.6">I am a motivated and goal-oriented Python developer, passionate about creating efficient and creative solutions. I’ve built my skills through self-learning, persistence, and continuous growth. My main interests are backend development, machine learning, and cybersecurity.</h4>
-
-            <a style="margin-top: 5rem" href="{{ url_for('about') }}"
-                class="btn btn-custom btn-custom-text">More About Me</a>
-<!--            <a-->
-<!--                style="margin-top: 5rem"-->
-<!--                class="btn btn-custom btn-custom-text" -->
-<!--                data-title="About Istvan"-->
-<!--                data-panel-url="/about/fragment"-->
-<!--                data-panel-query="about"-->
-<!--                data-panel-value="about">-->
-<!--                More About Me-->
-<!--            </a>-->
+        <!-- Projects Section -->
+        <div id="favorite_projects" class="ms-6">
+            <h2 style="margin-top: 10rem; margin-bottom: 3rem; padding-top: 4rem;">_> Projects </h2>
+            <div class="row mt-5">
+                {% for project in all_projects: %}
+                    {%if project.favorite:%}
+                        <div class="col-xxl-6 mt-2" style="margin-bottom: 2rem; padding: 2rem">
+                            <div class="row">
+                                <div class="col-1 me-4">
+                                    {%if project.icon: %}
+                                    <span>
+                                        <img id="appIcon" src="{{project.icon}}" alt="SVG Icon">
+                                    </span>
+                                    {%endif%}
+                                </div>
+                                <div class="col">
+                                    <h3 class="mb-4">{{project.title}}</h3>
+                                    <div id="appCard" class="card-custom">
+                                        <button
+                                            type="button"
+                                            class="link-text linkIcon"
+                                            data-open="{{project.name}}"
+                                            data-title="{{project.title}}"
+                                            data-panel-url="/project/{{ project.name }}/fragment"
+                                            data-panel-query="project"
+                                            data-panel-value="{{project.name}}"
+                                            style="text-decoration:none; border:0; background:transparent; padding:0; cursor:pointer;">
+                                            {%if project.screenshot: %}
+                                            <div class="mb-3">
+                                                <img class="screenshot" src="{{ project.screenshot }}" alt="{{ project.title }} screenshot" style="width:100%;">
+                                            </div>
+                                            {%endif%}
+                                            <div style="font-weight:600">{{ project.title }}</div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {%endif%}
+                {% endfor %}
+            </div>
+            <a
+                    style="margin-top: 1rem"
+                    class="btn btn-custom btn-custom-text"
+                    data-title="All projects"
+                    data-panel-url="/projects/fragment"
+                    data-panel-query="projects"
+                    data-panel-value="projects">
+                    All projects
+                </a>
 
         </div>
 
         <!-- Credentials Section -->
         <div class="ms-6">
-            <h1 id="credentials" style="margin-top: 10rem; padding-top: 4rem;">_> Credentials</h1>
+            <h2 id="credentials" style="margin-top: 10rem; padding-top: 4rem;">_> Credentials</h2>
 
             <!-- List of the icons -->
             <div class="icon-container" style="margin-top: 5rem">
@@ -182,69 +214,36 @@
 
         </div>
 
-        <!-- Favorite Projects Section -->
-        <div id="favorite_projects" class="ms-6">
-            <h2 style="margin-top: 10rem; margin-bottom: 3rem; padding-top: 4rem;">_> My Favorite Projects</h2>
-            <div class="row mt-5">
-                {% for project in all_projects: %}
-                    {%if project.favorite:%}
-                        <div class="col-xxl-6 mt-2" style="margin-bottom: 2rem; padding: 2rem">
-                            <div class="row">
-                                <div class="col-1 me-4">
-                                    {%if project.icon: %}
-                                    <span>
-                                        <img id="appIcon" src="{{project.icon}}" alt="SVG Icon">
-                                    </span>
-                                    {%endif%}
-                                </div>
-                                <div class="col">
-                                    <h3 class="mb-4">{{project.title}}</h3>
-                                    <div id="appCard" class="card-custom">
-                                        <button
-                                            type="button" 
-                                            class="link-text linkIcon" 
-                                            data-open="{{project.name}}"
-                                            data-title="{{project.title}}"
-                                            data-panel-url="/project/{{ project.name }}/fragment"
-                                            data-panel-query="project"
-                                            data-panel-value="{{project.name}}"
-                                            style="text-decoration:none; border:0; background:transparent; padding:0; cursor:pointer;">
-                                            {%if project.screenshot: %}
-                                            <div class="mb-3">
-                                                <img class="screenshot" src="{{ project.screenshot }}" alt="{{ project.title }} screenshot" style="width:100%;">
-                                            </div>
-                                            {%endif%}
-                                            <div style="font-weight:600">{{ project.title }}</div>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {%endif%}
-                {% endfor %}
-            </div>
-            <a
-                    style="margin-top: 1rem"
-                    class="btn btn-custom btn-custom-text"
-                    data-title="All projects"
-                    data-panel-url="/projects/fragment"
-                    data-panel-query="projects"
-                    data-panel-value="projects">
-                    All projects
-                </a>
+        <!-- About Istvan Section -->
+        <div id="about" class="ms-6">
+            <h2 style="margin-top: 10rem; margin-bottom: 5rem; padding-top: 4rem;">_> About Istvan Godeny</h2>
+
+            <h4 style="line-height: 1.6">I am a motivated and goal-oriented Python developer, passionate about creating efficient and creative solutions. I’ve built my skills through self-learning, persistence, and continuous growth. My main interests are backend development, machine learning, and cybersecurity.</h4>
+
+            <a style="margin-top: 5rem" href="{{ url_for('about') }}"
+                class="btn btn-custom btn-custom-text">More About Me</a>
+<!--            <a-->
+<!--                style="margin-top: 5rem"-->
+<!--                class="btn btn-custom btn-custom-text" -->
+<!--                data-title="About Istvan"-->
+<!--                data-panel-url="/about/fragment"-->
+<!--                data-panel-query="about"-->
+<!--                data-panel-value="about">-->
+<!--                More About Me-->
+<!--            </a>-->
 
         </div>
 
         <!-- Conatct Section -->
         <div class="ms-6" style="margin-bottom: 10rem">
-            <h1 id="contact" style="margin-top: 5rem; margin-bottom: 5rem; padding-top: 4rem;">_> Contacts </h1>
+            <h2 id="contact" style="margin-top: 5rem; margin-bottom: 5rem; padding-top: 4rem;">_> Contacts </h2>
 
             <h2 style="mb-4">
                 Istvan Godeny
             </h2>
 
             <h3 class="mb-5">
-                Python Developer
+                Python Backend Developer
             </h3>
 
             <div class="row mb-3">
