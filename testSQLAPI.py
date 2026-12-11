@@ -109,7 +109,7 @@ global all_projects
 # Homepage route
 @app.route("/", methods=["GET", "POST"])
 @app.route("/<page>")
-def home(page="#home"):
+def home(page="home"):
     result = db.session.execute(db.select(Projects).order_by(Projects.id))
     global all_projects
     all_projects = result.scalars().all()
