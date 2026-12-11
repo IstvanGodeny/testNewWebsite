@@ -255,6 +255,16 @@ def contact(page="contact_me"):
 def project(project_name):
     return render_template("Level2/project.html", active_page=project_name, all_projects=all_projects, year=year)
 
+# All Projects route
+@app.route("/projects")
+@app.route("/<page>")
+# def projects(page="all_projects"):
+def projects(page="projects"):
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    projects_list = result.scalars().all()
+
+    return render_template("Level2/all_projects.html", active_page=page, year=year, all_projects=projects_list)
+
 
 ## Sliding window route
 # Project fragment

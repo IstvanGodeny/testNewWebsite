@@ -8,11 +8,28 @@
     {% if active_page == "about" %}
 
         <li class="nav-item me-5">
-            <a class="nav-link" href="{{url_for('home')}}">Home</a>
+            <a class="nav-link" href="http://127.0.0.1:5000/">Home</a>
+<!--            <a class="nav-link" href="https://istvang2.pythonanywhere.com/">Home</a>-->
         </li>
-        
+
         <li class="nav-item me-5">
-            <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="{{url_for('about')}}">About</a>
+            <a class="nav-link" href="http://127.0.0.1:5000/#projects">Projects</a>
+<!--            <a class="nav-link" href="https://istvang2.pythonanywhere.com/#projects">Projects</a>-->
+        </li>
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="http://127.0.0.1:5000/#credentials">Credentials</a>
+<!--            <a class="nav-link" href="hhttps://istvang2.pythonanywhere.com/#credentials">Credentials</a>-->
+        </li>
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="http://127.0.0.1:5000/#about">About</a>
+<!--            <a class="nav-link" href="https://istvang2.pythonanywhere.com/#about">About</a>-->
+        </li>
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="http://127.0.0.1:5000/#contact">Contacts</a>
+<!--            <a class="nav-link" href="hhttps://istvang2.pythonanywhere.com/#contact">Contacts</a>-->
         </li>
         
     {%endif%}
@@ -21,7 +38,7 @@
 {% block content %}
     <main class="main-position">
         <div class="ms-6">
-            <h1 style="padding-top: 50px;">_> About Istvan Godeny.</h1>
+            <h1>_> About Istvan Godeny.</h1>
             
             <h4 style="margin-top: 5rem; line-height: 1.6;">I am a persistent and motivated Python developer who has learned programming through self-study and continuous improvement. Software development is my passion: building efficient, well-designed programs that solve real problems. I believe code is not just a tool but a form of creative expression, where elegance and simplicity matter most.</h4>
 

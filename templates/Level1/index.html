@@ -22,7 +22,7 @@
         </li>
 
         <li class="nav-item me-5">
-            <a class="nav-link" href="#favorite_projects">Projects</a>
+            <a class="nav-link" href="#projects">Projects</a>
         </li>
 
         <li class="nav-item me-5">
@@ -47,16 +47,38 @@
         <!-- Introduction, welcome -->
         <div class="ms-6 intro">
             <div>
-                <h1>_> Hi, I'm Istvan,</h1>
-                <h3>I'm a Python Backend Developer</h3>
+                <h1 class="badge">Python Backend Developer</h1>
+                <p class="p-h1 mt-3">_> Hi, I'm Istvan,</p>
+                <!--h3>I'm a Python Backend Developer</h3-->
+                <p class="mt-5">I build backend applications and REST APIs using Python and modern frameworks. Working with FastAPI, Flask, SQLAlchemy, and PostgreSQL, I develop structured systems with authentication, filtering, and automated testing to ensure scalable and maintainable software.</p>
+
+                <div class="row">
+                    <div class="col-xxl-4">
+                        <p>2+</p>
+                        <p style="color: var(--green-2)">Years of experience</p>
+                    </div>
+                    <div class="col-xxl-4">
+                        <p>10+</p>
+                        <p style="color: var(--green-2)">Created projects</p>
+                    </div>
+                </div>
+
+                <hr class="mt-3">
+
+                <a class="btn btn-custom btn-custom-text mt-3" href="#projects">Explore Projects</a>
+                <a class="btn btn-custom-negative btn-custom-text mt-3 ms-3" href="#contact">Contacts</a>
+
+
+
             </div>
+
 
             <div class="scroll-down" style="float: right"></div>
 
         </div>
 
         <!-- Projects Section -->
-        <div id="favorite_projects" class="ms-6">
+        <div id="projects" class="ms-6">
             <h2 style="margin-top: 10rem; margin-bottom: 3rem; padding-top: 4rem;">_> Projects </h2>
             <div class="row mt-5">
                 {% for project in all_projects: %}
@@ -96,15 +118,17 @@
                     {%endif%}
                 {% endfor %}
             </div>
-            <a
-                    style="margin-top: 1rem"
-                    class="btn btn-custom btn-custom-text"
-                    data-title="All projects"
-                    data-panel-url="/projects/fragment"
-                    data-panel-query="projects"
-                    data-panel-value="projects">
-                    All projects
-                </a>
+            <!--a
+                style="margin-top: 1rem"
+                class="btn btn-custom btn-custom-text"
+                data-title="All projects"
+                data-panel-url="/projects/fragment"
+                data-panel-query="projects"
+                data-panel-value="projects">
+                All projects
+            </a-->
+
+            <a class="btn btn-custom btn-custom-text mt-3" href="{{ url_for('projects') }}">All projects</a>
 
         </div>
 

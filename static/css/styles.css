@@ -65,7 +65,7 @@ body {
 .navbar {
     --bs-navbar-padding-x: 0;                   /* navbar padding from left and right */
     --bs-navbar-padding-y: 0.5rem;             /* navbar padding from top and bottom */
-    --bs-navbar-color: var(--body-text-color)   /* navbar text color */
+    --bs-navbar-color: var(--body-text-color);   /* navbar text color */
 
     --bs-navbar-nav-link-padding-x: 1rem;   /* Space between the links*/
 
@@ -90,8 +90,8 @@ body {
     --bs-nav-link-hover-color: white;                           /* Navbar menu hover color */
     display: flex;
     flex-direction: column;
-    padding-left: 0rem;
-    margin-bottom: 0rem;
+    padding-left: 0;
+    margin-bottom: 0;
 }
 
 .nav-link {
@@ -107,6 +107,7 @@ body {
 /** Responsive elements **/
 /* Paragraph */
 p { font-size: var(--font-size-16); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
+.p-h1 {font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
 .p-width-1 { width: 29rem;}
 .p-width-2 { width: 21rem;}
 .p-width-3 { width: 23rem;}
@@ -133,7 +134,7 @@ td {padding-right: 1.5rem;}
 
 .contact-text { font-size: var(--font-size-22);}
 
-.intro {height: 70vh; display: grid; align-items: center; }
+.intro {height: 70vh; display: grid; align-items: center;}
 .scroll-down { bottom: 40px;}
 
 #backgroundAnimation { position: fixed; top: 0; left: 00px; width: 100%; height: 100%; opacity: 0.15; z-index: -1;}
@@ -144,6 +145,7 @@ td {padding-right: 1.5rem;}
 
 @media (min-width: 576px) {                                         /* Small screens */
     p { font-size: var(--font-size-18); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
+    .p-h1 {font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     .p-width-1 { width: 29rem; }
     .p-width-2 { width: 23rem; }
     .p-width-3 { width: 23rem; }
@@ -151,7 +153,7 @@ td {padding-right: 1.5rem;}
     h1 { font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h2 { font-size: var(--font-size-30); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h3 { font-size: var(--font-size-24); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
-    h4 { font-size: var(--font-size-20); font-family: var(--font-sans-serif); font-weight: var(--font-semibold-bold)}
+    h4 { font-size: var(--font-size-20); font-family: var(--font-sans-serif); font-weight: var(--font-weight-semibold)}
 
     li { font-size: var(--font-size-18); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
 
@@ -182,6 +184,7 @@ td {padding-right: 1.5rem;}
 
 @media (min-width: 768px) {                                         /* Medium screens */
     p { font-size: var(--font-size-20); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
+    .p-h1 {font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     .p-width-1 { width: 30rem; }
     .p-width-2 { width: 25rem; }
     .p-width-3 { width: 23rem;}
@@ -189,7 +192,7 @@ td {padding-right: 1.5rem;}
     h1 { font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h2 { font-size: var(--font-size-30); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h3 { font-size: var(--font-size-26); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
-    h4 { font-size: var(--font-size-22); font-family: var(--font-sans-serif); font-weight: var(--font-semibold-bold)}
+    h4 { font-size: var(--font-size-22); font-family: var(--font-sans-serif); font-weight: var(--font-weight-semibold)}
 
     li { font-size: var(--font-size-20); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
 
@@ -220,6 +223,7 @@ td {padding-right: 1.5rem;}
 
 @media (min-width: 992px) {                                        /* Large screens */
     p { font-size: var(--font-size-22); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
+    .p-h1 {font-size: var(--font-size-60); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     .p-width-1 { width: 30rem; }
     .p-width-2 { width: 27rem; }
     .p-width-3 { width: 23rem; }
@@ -227,7 +231,7 @@ td {padding-right: 1.5rem;}
     h1 { font-size: var(--font-size-60); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h2 { font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h3 { font-size: var(--font-size-26); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
-    h4 { font-size: var(--font-size-22); font-family: var(--font-sans-serif); font-weight: var(--font-semibold-bold)}
+    h4 { font-size: var(--font-size-22); font-family: var(--font-sans-serif); font-weight: var(--font-weight-semibold)}
 
     li { font-size: var(--font-size-22); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
 
@@ -258,6 +262,7 @@ td {padding-right: 1.5rem;}
 
 @media (min-width: 1200px) {                                        /* Extra large screens */
     p { font-size: var(--font-size-22); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
+    .p-h1 {font-size: var(--font-size-80); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     .p-width-1 { width: 33rem; }
     .p-width-2 { width: 19rem; }
     .p-width-3 { width: 23rem; }
@@ -265,7 +270,7 @@ td {padding-right: 1.5rem;}
     h1 { font-size: var(--font-size-80); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h2 { font-size: var(--font-size-60); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
     h3 { font-size: var(--font-size-40); font-family: var(--font-sans-serif); font-weight: var(--font-weight-bold)}
-    h4 { font-size: var(--font-size-22); font-family: var(--font-sans-serif); font-weight: var(--font-semibold-bold)}
+    h4 { font-size: var(--font-size-22); font-family: var(--font-sans-serif); font-weight: var(--font-weight-semibold)}
 
     li { font-size: var(--font-size-22); font-family: var(--font-sans-serif-condensed); font-weight: var(--font-weight-regular)}
 
@@ -317,7 +322,54 @@ td {padding-right: 1.5rem;}
     --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);       /* ??? */
     --bs-btn-disabled-color: #fff;                                      /* Button text color when disabled */
     --bs-btn-disabled-bg: #0d6efd;                                      /* Button bg color when disabled */
-    --bs-btn-disabled-border-color: #0d6efd                             /* Button border color when disabled */
+    --bs-btn-disabled-border-color: #0d6efd;                             /* Button border color when disabled */
+    --bs-btn-disabled-opacity: 0.65;                                    /* Button opacity when disabled */
+    --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),0 1px 1px rgba(0, 0, 0, 0.075);    /* ??? */
+    --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);              /* ??? */
+
+    display: inline-block;
+    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
+    font-family: var(--bs-btn-font-family);
+    /* font-size: var(--bs-btn-font-size); */
+    font-weight: var(--bs-btn-font-weight);
+    line-height: var(--bs-btn-line-height);
+    color: var(--bs-btn-color);
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
+    border-radius: var(--bs-btn-border-radius);
+    background-color: var(--bs-btn-bg);
+    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out
+}
+/* Button negative */
+.btn-custom-negative {
+    --bs-btn-padding-x: 1.5rem;                                         /* Button text padding-x */
+    --bs-btn-padding-y: 0.75rem;                                         /* Button text padding-y */
+    --bs-btn-font-family: var(--font-sans-serif);                       /* Button text font family */
+    --bs-btn-font-size: ;                                               /* Button text font size */
+    --bs-btn-font-weight: var(--font-weight-bold);                      /* Button text font weight */
+    --bs-btn-line-height: 1;                                            /* ??? */
+    --bs-btn-color: var(--green-2);                                     /* Button text color */
+    --bs-btn-bg: var(--green-0);                                        /* Button background color */
+    --bs-btn-border-color: var(--green-1);                              /* Button border color */
+    --bs-btn-border-width: 0.10rem;                                     /* Button border width */
+    --bs-btn-border-radius: 0.25rem;                                    /* Button border radius */
+    --bs-btn-hover-color: var(--green-1);                               /* Button text color for hovering*/
+    --bs-btn-hover-bg: var(--green-0);                                  /* Button background for hovering */
+    --bs-btn-hover-border-color: var(--green-2);                        /* Button border color for hovering */
+    --bs-btn-focus-shadow-rgb: 49,132,253;                              /* ??? */
+    --bs-btn-active-color: #fff;                                        /* Button text color when pressed */
+    --bs-btn-active-bg: var(--green-1);                                 /* Button bg color when pressed */
+    --bs-btn-active-border-color: var(--green-1);                       /* Button border color when pressed */
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);       /* ??? */
+    --bs-btn-disabled-color: #fff;                                      /* Button text color when disabled */
+    --bs-btn-disabled-bg: #0d6efd;                                      /* Button bg color when disabled */
+    --bs-btn-disabled-border-color: #0d6efd;                             /* Button border color when disabled */
     --bs-btn-disabled-opacity: 0.65;                                    /* Button opacity when disabled */
     --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),0 1px 1px rgba(0, 0, 0, 0.075);    /* ??? */
     --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);              /* ??? */
@@ -409,10 +461,10 @@ td {padding-right: 1.5rem;}
   position: absolute;
   content: attr(data-tooltip);
   border: 0px solid black;
-  background: --green-0;
+  background: var(--green-0);
   padding: .25em;
   font-family: var(--font-sans-serif);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-16);
 }
 
@@ -492,7 +544,7 @@ a {
     /*--bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);       /* ??? */
     --bs-btn-disabled-color: #fff;                                      /* Button text color when disabled */
     --bs-btn-disabled-bg: #0d6efd;                                      /* Button bg color when disabled */
-    --bs-btn-disabled-border-color: #0d6efd                             /* Button border color when disabled */
+    --bs-btn-disabled-border-color: #0d6efd;                             /* Button border color when disabled */
     --bs-btn-disabled-opacity: 0.65;                                    /* Button opacity when disabled */
     --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),0 1px 1px rgba(0, 0, 0, 0.075);    /* ??? */
     --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);              /* ??? */
@@ -704,3 +756,42 @@ a {
 
 /* Clearfix, hogy a float-ok ne borítsák a layoutot */
 .ck-content::after{ content:""; display:block; clear:both; }
+
+/* Paragraph badge */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: fit-content;
+	padding: 0.25rem 0.75rem;
+	border: 1px solid color-mix(in srgb, var(--green-2) 25%, transparent);
+	border-radius: 9999px;
+	background-color: color-mix(in srgb, var(--green-2) 100%, transparent);
+	color: var(--green-0);
+	font-size: var(--font-size-20);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+.badge::before {
+	content: "";
+	flex-shrink: 0;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background-color: var(--green-0);
+	animation: devflow-portfolio-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes devflow-portfolio-ping {
+
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--green-0) 70%, transparent);
+	}
+
+	80%,
+	100% {
+		box-shadow: 0 0 0 0.4rem transparent;
+	}
+}
