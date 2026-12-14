@@ -51,10 +51,21 @@
                             <img src="{{ project.screenshot }}" alt="{{ project.title }} screenshot" style="width:75%;height:auto;border-radius:12px;margin:12px 0 16px;">
                           {% endif %}-->
 
-                            <div class="mb-3" style="font-weight:600">
-                                <span>
-                                    <img id="smallAppIcon" src="{{project.icon}}" alt="SVG Icon">
-                                </span>{{ project.title }}
+<!--                            <div class="mb-3" style="font-weight:600">-->
+<!--                                <span>-->
+<!--                                    <img id="smallAppIcon" src="{{project.icon}}" alt="SVG Icon">-->
+<!--                                </span>{{ project.title }}-->
+<!--                            </div>-->
+
+                            <div class="row mb-3">
+                                <div class="col-1">
+                                    <span>
+                                        <img id="smallAppIcon" src="{{project.icon}}" alt="SVG Icon">
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <p style="font-weight:600">{{ project.title }}</p>
+                                </div>
                             </div>
 
                             {%if project.video:%}
