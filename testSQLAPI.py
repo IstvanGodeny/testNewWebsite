@@ -1,6 +1,6 @@
 import smtplib
 import os
-from flask import Flask, render_template, request, redirect, url_for, jsonify
+from flask import Flask, render_template, request, redirect, url_for, jsonify, send_from_directory
 from flask_bootstrap import Bootstrap5, Bootstrap4
 # from flask_ckeditor import CKEditor, CKEditorField
 from flask_wtf import FlaskForm
@@ -115,6 +115,11 @@ def home(page="home"):
     all_projects = result.scalars().all()
 
     return render_template("Level1/index.html", active_page=page, year=year, all_projects=all_projects)
+
+# robots.txt
+@app.route("/robots.txt")
+def robots():
+    return send_from_directory(app.template_folder, "robots.txt", mimetype="text/plain")
 
 # Add a project route
 @app.route("/add_project", methods=["GET", "POST"])
