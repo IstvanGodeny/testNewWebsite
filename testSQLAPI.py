@@ -1,6 +1,6 @@
 import smtplib
 import os
-from flask import Flask, render_template, request, redirect, url_for, jsonify, send_from_directory
+from flask import Flask, render_template, request, redirect, url_for, jsonify, send_from_directory, Response, render_template_string
 from flask_bootstrap import Bootstrap5, Bootstrap4
 # from flask_ckeditor import CKEditor, CKEditorField
 from flask_wtf import FlaskForm
@@ -12,13 +12,17 @@ from sqlalchemy import Integer, String, Boolean, Text
 from wtforms import StringField, SubmitField, TextAreaField, RadioField
 from wtforms.validators import DataRequired, Email, InputRequired
 from datetime import datetime
-
+from functools import wraps
 
 
 ### Email details
 WEB_EMAIL = os.environ.get("WEB_EMAIL_ADDRESS")
 WEB_EMAIL_PASSWORD = os.environ.get("WEB_EMAIL_PASSWORD")
 SMTP_ADDRESS = os.environ.get("WEB_EMAIL_SMTP_ADDRESS")
+
+### Admin details
+ADMIN_USER = os.environ.get("ADMIN_USER")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
 
 ## Create the Flask app
@@ -105,6 +109,19 @@ with app.app_context():
 
 global all_projects
 
+def admin_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not ADMIN_PASSWORD or auth.username != ADMIN_USER or auth.password != ADMIN_PASSWORD:
+            return Response(
+                "Access denied! Please, Log in!",
+                401,
+                {"WWW-Authenticate": 'Basic realm="Admin Space"'}
+            )
+        return f(*args, **kwargs)
+    return decorated
+
 ## Level 1 routes
 # Homepage route
 @app.route("/", methods=["GET", "POST"])
@@ -121,9 +138,57 @@ def home(page="home"):
 def robots():
     return send_from_directory(app.template_folder, "robots.txt", mimetype="text/plain")
 
+# sitemap generator
+@app.route("/sitemap.xml")
+def sitemap():
+    pages = []
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    # 1. Public pages
+    static_endpoints = [
+        ("home", "0.9"),
+        ("projects", "1.0"),
+        ("about", "0.8"),
+        ("contact", "0.7"),
+    ]
+
+    for endpoint, priority in static_endpoints:
+        pages.append({
+            "loc": url_for(endpoint, _external=True),
+            "lastmod": today,
+            "priority": priority
+        })
+
+    # 2. Dynamic pages
+    projects_for_sitemap = db.session.execute(db.select(Projects).order_by(Projects.id)).scalars().all()
+    for p in projects_for_sitemap:
+        if p.name:
+            pages.append({
+                "loc": url_for("project", project_name=p.name, _external=True),
+                "lastmod": today,
+                "priority": "0.8"
+            })
+
+    xml_sablon = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">
+{% for page in pages %}
+    <url>
+        <loc>{{ page.loc }}</loc>
+        <lastmod>{{ page.lastmod }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>{{ page.priority }}</priority>
+    </url>
+{% endfor %}
+</urlset>"""
+
+    xml_data = render_template_string(xml_sablon, pages=pages)
+    return Response(xml_data, mimetype="application/xml")
+
+
 # Add a project route
 @app.route("/add_project", methods=["GET", "POST"])
 @app.route("/<page>")
+@admin_required
 def add_project(page="add_project"):
     # Create the form for the new project
     new_project = ProjectForm()
@@ -157,6 +222,7 @@ def add_project(page="add_project"):
 
 # Edit project route
 @app.route("/edit_project")
+@admin_required
 def list_project():
     result = db.session.execute(db.select(Projects).order_by(Projects.id))
     all_projects_list = result.scalars().all()
@@ -167,6 +233,7 @@ def list_project():
     )
 
 @app.route("/edit_project/<int:project_id>/<string:project_name>", methods=["GET", "POST"])
+@admin_required
 def edit_project(project_id, project_name):
     project_to_edit = db.get_or_404(Projects, project_id)
     edit_form = ProjectForm(
@@ -199,6 +266,7 @@ def edit_project(project_id, project_name):
 
 # Delete project
 @app.route("/edit_project/<int:project_id>")
+@admin_required
 def delete_project(project_id):
     project_to_delete = db.get_or_404(Projects, project_id)
     db.session.delete(project_to_delete)
@@ -294,6 +362,7 @@ def projects_fragment():
 
 # Project delete confirm fragment
 @app.route("/delete_confirm/<int:project_id>/fragment", methods=["GET", "POST"])
+@admin_required
 def delete_confirm_project(project_id):
     return render_template(
         "Level3/delete_confirm_fragment.html",
@@ -304,6 +373,7 @@ def delete_confirm_project(project_id):
 ## No Level
 # Upload
 @app.post('/upload')
+@admin_required
 def upload():
     f = request.files['upload']     # kulcs: 'upload'
     name = secure_filename(f.filename)

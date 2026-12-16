@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /add_project
+Disallow: /edit_project
+Disallow: /delete_confirm
+Disallow: /*/fragment
+
+Sitemap: https://istvang2.pythonanywhere.com/sitemap.xml

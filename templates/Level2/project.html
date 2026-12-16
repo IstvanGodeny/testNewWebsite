@@ -1,15 +1,39 @@
 {% extends "base.html" %}
 
-
 {% block title %}
-    {%for project in all_projects:%}
-        {% if active_page == project.name %}
-
-            {{project.title}}
-
-        {%endif%}
-    {%endfor%}
+    {% for project in all_projects %}
+        {% if active_page == project.name %}{{ project.title }} | Istvan Godeny{% endif %}
+    {% endfor %}
 {% endblock %}
+
+{% block description %}
+    {% for project in all_projects %}
+        {% if active_page == project.name %}{{ project.text or (project.description | striptags | truncate(155)) }}{% endif %}
+    {% endfor %}
+{% endblock %}
+
+{% block og_title %}
+    {% for project in all_projects %}
+        {% if active_page == project.name %}{{ project.title }} - Python Project{% endif %}
+    {% endfor %}
+{% endblock %}
+
+{% block og_description %}
+    {% for project in all_projects %}
+        {% if active_page == project.name %}{{ project.text or (project.description | striptags | truncate(155)) }}{% endif %}
+    {% endfor %}
+{% endblock %}
+
+{% block og_image %}
+    {% for project in all_projects %}
+        {% if active_page == project.name %}
+            {{ project.screenshot or 'https://githubusercontent.com' }}
+        {% endif %}
+    {% endfor %}
+{% endblock %}
+
+
+
 
 {%block nav_items%}
     {%for project in all_projects:%}
@@ -94,7 +118,7 @@
                             <div class="col">
                                 <h4>
                                     <a class="link-text linkIcon" href="{{project.github}}" target="_blank" style="text-decoration: none">Check on GitHub
-                                        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 120 120" enable-background="new 0 0 120 120" xml:space="preserve">
+                                        <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 120 120" xml:space="preserve">
                                             <g id="SVGRepo_bgCarrier" stroke-width="0"/>
                                             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
                                             <g id="SVGRepo_iconCarrier"> <polygon points="102.296,59.957 42.264,119.99 25.605,103.34 85.639,43.299 "/> <polygon  points="85.74,76.71 25.715,16.653 42.373,0.011 102.391,60.067 "/> </g>
