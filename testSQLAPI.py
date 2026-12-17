@@ -1,6 +1,8 @@
 import smtplib
 import os
-from flask import Flask, render_template, request, redirect, url_for, jsonify, send_from_directory, Response, render_template_string
+import random
+
+from flask import Flask, render_template, request, redirect, url_for, jsonify, send_from_directory, Response, render_template_string, abort
 from flask_bootstrap import Bootstrap5, Bootstrap4
 # from flask_ckeditor import CKEditor, CKEditorField
 from flask_wtf import FlaskForm
@@ -107,7 +109,9 @@ class Projects(db.Model):
 with app.app_context():
     db.create_all()
 
-global all_projects
+# all_projects
+with app.app_context():
+    ALL_PROJECTS = db.session.query(Projects).order_by(Projects.id).all()
 
 def admin_required(f):
     @wraps(f)
@@ -125,18 +129,28 @@ def admin_required(f):
 ## Level 1 routes
 # Homepage route
 @app.route("/", methods=["GET", "POST"])
-@app.route("/<page>")
+# @app.route("/<page>")
 def home(page="home"):
-    result = db.session.execute(db.select(Projects).order_by(Projects.id))
-    global all_projects
-    all_projects = result.scalars().all()
+    # result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    # global all_projects
+    # all_projects = result.scalars().all()
 
-    return render_template("Level1/index.html", active_page=page, year=year, all_projects=all_projects)
+    # return render_template("Level1/index.html", active_page=page, year=year, all_projects=all_projects)
+    return render_template(
+        "Level1/index.html",
+        active_page=page,
+        year=year,
+        all_projects=ALL_PROJECTS
+    )
 
 # robots.txt
 @app.route("/robots.txt")
 def robots():
-    return send_from_directory(app.template_folder, "robots.txt", mimetype="text/plain")
+    return send_from_directory(
+        app.template_folder,
+        "robots.txt",
+        mimetype="text/plain"
+    )
 
 # sitemap generator
 @app.route("/sitemap.xml")
@@ -187,7 +201,7 @@ def sitemap():
 
 # Add a project route
 @app.route("/add_project", methods=["GET", "POST"])
-@app.route("/<page>")
+# @app.route("/<page>")
 @admin_required
 def add_project(page="add_project"):
     # Create the form for the new project
@@ -224,11 +238,12 @@ def add_project(page="add_project"):
 @app.route("/edit_project")
 @admin_required
 def list_project():
-    result = db.session.execute(db.select(Projects).order_by(Projects.id))
-    all_projects_list = result.scalars().all()
+    # result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    # all_projects_list = result.scalars().all()
+    # return render_template("Level1/list_project.html", all_projects=all_projects_list, year=year
     return render_template(
         "Level1/list_project.html",
-        all_projects=all_projects_list,
+        all_projects=ALL_PROJECTS,
         year=year
     )
 
@@ -278,13 +293,17 @@ def delete_project(project_id):
 ## Level 2 routes
 # About route
 @app.route("/about")
-@app.route("/<page>")
+# @app.route("/<page>")
 def about(page="about"):
-    return render_template("Level2/about.html", active_page=page, year=year)
+    return render_template(
+        "Level2/about.html",
+        active_page=page,
+        year=year
+    )
 
 # Contact Me route
 @app.route("/contact_me", methods=["GET", "POST"])
-@app.route("/<page>")
+# @app.route("/<page>")
 def contact(page="contact_me"):
 
     ## Create the form here
@@ -320,23 +339,48 @@ def contact(page="contact_me"):
         send_form.message.data = (f"The message has been sent\n"
                                   f"You will get a copy of your message shortly.")
 
-    return render_template("Level2/contact.html", active_page=page, year=year, form=send_form)
+    return render_template(
+        "Level2/contact.html",
+        active_page=page,
+        year=year,
+        form=send_form
+    )
 
 # Project route
 @app.route("/project/<project_name>", methods=["GET", "POST"])
 #@app.route("/project/<page>")
 def project(project_name):
-    return render_template("Level2/project.html", active_page=project_name, all_projects=all_projects, year=year)
+
+    current_project = db.session.execute(
+        db.select(Projects).where(Projects.name == project_name)
+    ).scalar()
+
+    if not current_project:
+        abort(404)
+
+    # return render_template("Level2/project.html", active_page=project_name, all_projects=all_projects, year=year)
+    return render_template(
+        "Level2/project.html",
+        active_page=project_name,
+        all_projects=ALL_PROJECTS,
+        year=year
+    )
 
 # All Projects route
 @app.route("/projects")
-@app.route("/<page>")
+# @app.route("/<page>")
 # def projects(page="all_projects"):
 def projects(page="projects"):
-    result = db.session.execute(db.select(Projects).order_by(Projects.id))
-    projects_list = result.scalars().all()
+    # result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    # projects_list = result.scalars().all()
 
-    return render_template("Level2/all_projects.html", active_page=page, year=year, all_projects=projects_list)
+    # return render_template("Level2/all_projects.html", active_page=page, year=year, all_projects=projects_list)
+    return render_template(
+        "Level2/all_projects.html",
+        active_page=page,
+        year=year,
+        all_projects=ALL_PROJECTS
+    )
 
 
 ## Sliding window route
@@ -346,7 +390,8 @@ def project_fragment(project_name):
     return render_template(
         "Level3/project_fragment.html",
         active_page=project_name,
-        all_projects=all_projects,
+        # all_projects=all_projects,
+        all_projects=ALL_PROJECTS,
         year=year
     )
 
@@ -358,7 +403,8 @@ def about_fragment():
 # Projects fragment
 @app.route("/projects/fragment")
 def projects_fragment():
-    return render_template("Level3/projects_fragment.html", all_projects=all_projects)
+    # return render_template("Level3/projects_fragment.html", all_projects=all_projects)
+    return render_template("Level3/projects_fragment.html", all_projects=ALL_PROJECTS)
 
 # Project delete confirm fragment
 @app.route("/delete_confirm/<int:project_id>/fragment", methods=["GET", "POST"])
@@ -366,7 +412,8 @@ def projects_fragment():
 def delete_confirm_project(project_id):
     return render_template(
         "Level3/delete_confirm_fragment.html",
-        all_projects=all_projects,
+        # all_projects=all_projects,
+        all_projects=ALL_PROJECTS,
         project_id=project_id
     )
 
@@ -381,6 +428,20 @@ def upload():
     f.save(path)
     url = url_for('static', filename=f'uploads/'+name, _external=True)
     return jsonify(url=url)
+
+# 404 page
+@app.errorhandler(404)
+def page_not_found(e,page="404"):
+    option_for_404 = [
+        {
+            "subtitle": "_> 404",
+            "title": "Some things are destined to remain undiscovered.",
+            "btn_text": "Abort Expedition",
+            "svg": url_for('static', filename='assets/svg/404/IndianaJ.svg')
+         }
+    ]
+    chosen = random.choice(option_for_404)
+    return render_template("/Level1/404.html", year=year, active_page=page, chosen=chosen), 404
 
 ## Run the server with debug mode
 if __name__ == "__main__":

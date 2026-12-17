@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{%block nav_items%}
+    {% if active_page == "404" %}
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="{{url_for('home')}}">Home</a>
+        </li>
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="{{url_for('projects')}}">Projects</a>
+        </li>
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="{{url_for('about')}}">About</a>
+        </li>
+
+        <li class="nav-item me-5">
+            <a class="nav-link" href="{{url_for('contact')}}">Contact Me</a>
+        </li>
+
+    {%endif%}
+{%endblock%}
+
+{% block content %}
+    <main class="main-position">
+        <div class="ms-6">
+            <div class="row">
+                <div class="col-xxl-6">
+                    <h3>{{chosen.subtitle}}</h3>
+                    <h1>{{chosen.title}}</h1>
+                    <a class="btn btn-custom btn-custom-text mt-3" href="{{url_for('home')}}">{{chosen.btn_text}}</a>
+                </div>
+                <div class="col-xxl-6">
+                    <span>
+                    <img src="{{chosen.svg}}" width="600" height="600" alt="SVG Icon">
+                </span>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
