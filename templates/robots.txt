@@ -1,5 +1,4 @@
 User-agent: *
-Allow: /
 Disallow: /add_project
 Disallow: /edit_project
 Disallow: /delete_confirm
