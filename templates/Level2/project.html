@@ -8,7 +8,7 @@
 
 {% block description %}
     {% for project in all_projects %}
-        {% if active_page == project.name %}{{ project.text or (project.description | striptags | truncate(155)) }}{% endif %}
+        {% if active_page == project.name %}{{ project.description | striptags | truncate(155) }}{% endif %}
     {% endfor %}
 {% endblock %}
 
@@ -20,7 +20,7 @@
 
 {% block og_description %}
     {% for project in all_projects %}
-        {% if active_page == project.name %}{{ project.text or (project.description | striptags | truncate(155)) }}{% endif %}
+        {% if active_page == project.name %}{{ project.description | striptags | truncate(155) }}{% endif %}
     {% endfor %}
 {% endblock %}
 
