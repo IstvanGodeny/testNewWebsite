@@ -109,9 +109,6 @@ class Projects(db.Model):
 with app.app_context():
     db.create_all()
 
-# all_projects
-with app.app_context():
-    ALL_PROJECTS = db.session.query(Projects).order_by(Projects.id).all()
 
 def admin_required(f):
     @wraps(f)
@@ -129,19 +126,11 @@ def admin_required(f):
 ## Level 1 routes
 # Homepage route
 @app.route("/", methods=["GET", "POST"])
-# @app.route("/<page>")
 def home(page="home"):
-    # result = db.session.execute(db.select(Projects).order_by(Projects.id))
-    # global all_projects
-    # all_projects = result.scalars().all()
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects = result.scalars().all()
 
-    # return render_template("Level1/index.html", active_page=page, year=year, all_projects=all_projects)
-    return render_template(
-        "Level1/index.html",
-        active_page=page,
-        year=year,
-        all_projects=ALL_PROJECTS
-    )
+    return render_template("Level1/index.html", active_page=page, year=year, all_projects=all_projects)
 
 # robots.txt
 @app.route("/robots.txt")
@@ -201,7 +190,6 @@ def sitemap():
 
 # Add a project route
 @app.route("/add_project", methods=["GET", "POST"])
-# @app.route("/<page>")
 @admin_required
 def add_project(page="add_project"):
     # Create the form for the new project
@@ -238,14 +226,9 @@ def add_project(page="add_project"):
 @app.route("/edit_project")
 @admin_required
 def list_project():
-    # result = db.session.execute(db.select(Projects).order_by(Projects.id))
-    # all_projects_list = result.scalars().all()
-    # return render_template("Level1/list_project.html", all_projects=all_projects_list, year=year
-    return render_template(
-        "Level1/list_project.html",
-        all_projects=ALL_PROJECTS,
-        year=year
-    )
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects = result.scalars().all()
+    return render_template("Level1/list_project.html", all_projects=all_projects, year=year)
 
 @app.route("/edit_project/<int:project_id>/<string:project_name>", methods=["GET", "POST"])
 @admin_required
@@ -293,7 +276,6 @@ def delete_project(project_id):
 ## Level 2 routes
 # About route
 @app.route("/about")
-# @app.route("/<page>")
 def about(page="about"):
     return render_template(
         "Level2/about.html",
@@ -303,7 +285,6 @@ def about(page="about"):
 
 # Contact Me route
 @app.route("/contact_me", methods=["GET", "POST"])
-# @app.route("/<page>")
 def contact(page="contact_me"):
 
     ## Create the form here
@@ -348,7 +329,6 @@ def contact(page="contact_me"):
 
 # Project route
 @app.route("/project/<project_name>", methods=["GET", "POST"])
-#@app.route("/project/<page>")
 def project(project_name):
 
     current_project = db.session.execute(
@@ -358,40 +338,37 @@ def project(project_name):
     if not current_project:
         abort(404)
 
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects_list = result.scalars().all()
+
     # return render_template("Level2/project.html", active_page=project_name, all_projects=all_projects, year=year)
     return render_template(
         "Level2/project.html",
         active_page=project_name,
-        all_projects=ALL_PROJECTS,
+        all_projects=all_projects_list,
         year=year
     )
 
 # All Projects route
 @app.route("/projects")
-# @app.route("/<page>")
-# def projects(page="all_projects"):
 def projects(page="projects"):
-    # result = db.session.execute(db.select(Projects).order_by(Projects.id))
-    # projects_list = result.scalars().all()
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects = result.scalars().all()
 
-    # return render_template("Level2/all_projects.html", active_page=page, year=year, all_projects=projects_list)
-    return render_template(
-        "Level2/all_projects.html",
-        active_page=page,
-        year=year,
-        all_projects=ALL_PROJECTS
-    )
+    return render_template("Level2/all_projects.html", active_page=page, year=year, all_projects=all_projects)
 
 
 ## Sliding window route
 # Project fragment
 @app.route("/project/<project_name>/fragment")
 def project_fragment(project_name):
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects = result.scalars().all()
+
     return render_template(
         "Level3/project_fragment.html",
         active_page=project_name,
-        # all_projects=all_projects,
-        all_projects=ALL_PROJECTS,
+        all_projects=all_projects,
         year=year
     )
 
@@ -403,17 +380,21 @@ def about_fragment():
 # Projects fragment
 @app.route("/projects/fragment")
 def projects_fragment():
-    # return render_template("Level3/projects_fragment.html", all_projects=all_projects)
-    return render_template("Level3/projects_fragment.html", all_projects=ALL_PROJECTS)
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects = result.scalars().all()
+
+    return render_template("Level3/projects_fragment.html", all_projects=all_projects)
 
 # Project delete confirm fragment
 @app.route("/delete_confirm/<int:project_id>/fragment", methods=["GET", "POST"])
 @admin_required
 def delete_confirm_project(project_id):
+    result = db.session.execute(db.select(Projects).order_by(Projects.id))
+    all_projects = result.scalars().all()
+
     return render_template(
         "Level3/delete_confirm_fragment.html",
-        # all_projects=all_projects,
-        all_projects=ALL_PROJECTS,
+        all_projects=all_projects,
         project_id=project_id
     )
 
