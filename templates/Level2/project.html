@@ -6,6 +6,12 @@
     {% endfor %}
 {% endblock %}
 
+{% block meta_title %}
+    {% for project in all_projects %}
+        {% if active_page == project.name %}{{ project.title }} | Istvan Godeny{% endif %}
+    {% endfor %}
+{% endblock %}
+
 {% block meta_description %}
     {% for project in all_projects %}
         {% if active_page == project.name %}{{ project.description | striptags | truncate(155) }}{% endif %}
