@@ -6,7 +6,7 @@
     {% endfor %}
 {% endblock %}
 
-{% block description %}
+{% block meta_description %}
     {% for project in all_projects %}
         {% if active_page == project.name %}{{ project.description | striptags | truncate(155) }}{% endif %}
     {% endfor %}

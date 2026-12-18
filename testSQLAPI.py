@@ -206,7 +206,7 @@ def add_project(page="add_project"):
 
         new_project_record = Projects(
             title = title,
-            name = title.lower().replace(" ", "_"),
+            name = title.lower().replace(" ", "-"),
             favorite = favorite,
             github = github,
             icon = icon,
@@ -284,8 +284,8 @@ def about(page="about"):
     )
 
 # Contact Me route
-@app.route("/contact_me", methods=["GET", "POST"])
-def contact(page="contact_me"):
+@app.route("/contact-me", methods=["GET", "POST"])
+def contact(page="contact-me"):
 
     ## Create the form here
     send_form = SendMessageForm()

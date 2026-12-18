@@ -2,15 +2,17 @@
 
 {% from 'bootstrap/form.html' import render_form %}
 
+{% block meta_title %}Contact Istvan Godeny | Python Backend Developer{% endblock %}
+{% block meta_description %}Open to hybrid and on-site London-based Python backend roles. Get in touch with Istvan Godeny by message or on LinkedIn.{% endblock %}
+
 {% block title %}Contact Me | Istvan Godeny{% endblock %}
-{% block description %}Open to hybrid and on-site London-based Python backend roles. Get in touch with Istvan Godeny by message or on LinkedIn.{% endblock %}
 
 {% block og_title %}Contact Istvan Godeny | Python Backend Developer{% endblock %}
 {% block og_description %}Open to hybrid and on-site London-based Python backend roles. Get in touch with Istvan Godeny by message or on LinkedIn.{% endblock %}
 {% block og_image %}https://github.com/IstvanGodeny/testNewWebsite/blob/master/static/assets/png/contact_me.png?raw=true{% endblock %}
 
 {%block nav_items%}
-    {% if active_page == "contact_me" %}
+    {% if active_page == "contact-me" %}
 
         <li class="nav-item me-5">
             <a class="nav-link" href="{{url_for('home')}}">Home</a>
@@ -40,17 +42,16 @@
         <div class="ms-6">
             
             <h1 class="mt-5 pt-5" style="padding-top: 40px">_> Contact Me </h1>
-            <p class="mt-5">I'm currently open to Python backend roles, both hybrid and on-site, London-based. Whether you're hiring, have a project in mind, or just want to say hello, send me a message below and I'll reply within 1-2 working days. <br>You can also reach me on
+            <p class="mt-5">I'm currently open to Python backend roles, both hybrid and on-site, London-based. Whether you're hiring, have a project in mind, or just want to say hello, send me a message below, and I'll reply within 1-2 working days. <br>You can also reach me on
                 <a class="contactLink contactIcon" href="https://www.linkedin.com/in/istvan-godeny/" style="text-decoration: underline" target="_blank">LinkedIn<svg  id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 120 120" xml:space="preserve">
                         <g id="SVGRepo_bgCarrier" stroke-width="0"/>
                         <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
                         <g id="SVGRepo_iconCarrier"> <polygon points="102.296,59.957 42.264,119.99 25.605,103.34 85.639,43.299 "/> <polygon points="85.74,76.71 25.715,16.653 42.373,0.011 102.391,60.067 "/> </g>
                     </svg>
-
+                </a>
             <div class="messageform">
                 {{render_form(form)}}
             </div>
-            
         </div>
     </main>
 {% endblock %}

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
-
+{% block meta_title %}About Istvan Godeny | Python Backend Developer{% endblock %}
+{% block meta_description %}London-based Python developer with a software engineering background from the University of Szeged. Learn about my skills and my focus on backend development.{% endblock %}
 
 {% block title %}About | Istvan Godeny{% endblock %}
 {% block description %}London-based Python developer with a software engineering background from the University of Szeged. Learn about my skills and my focus on backend development.{% endblock %}
@@ -60,7 +61,7 @@
 
                 <!--a href="http://127.0.0.1:5000/#contact" style="margin-top:5rem; margin-left: 2rem; margin-bottom: 5rem" class="btn btn-custom btn-custom-text"-->
                 <a 
-                    href="https://istvang2.pythonanywhere.com/contact_me"
+                    href="{{ url_for('contact')}}"
                     class="btn btn-custom btn-custom-text mt-4 me-2">
                     Contact Me
                 </a>
